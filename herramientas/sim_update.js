@@ -11,9 +11,14 @@ function update() {
   let color, titulo, desc;
   if (total >= CONFIG.minimo) { color = "verde"; titulo = "Aprobado"; desc = `Con esta simulación pasas con ${fmt(CONFIG.minimo)} o más.`; }
   else if (maximo >= CONFIG.minimo) { color = "amarillo"; titulo = "En peligro"; desc = `Con esta simulación no llegas a ${fmt(CONFIG.minimo)}, pero todavía puedes alcanzarlo.`; }
-  else { color = "rojo"; titulo = `Ya no alcanza el ${fmt(CONFIG.minimo, 0)}`; desc = `Aun con 10 en todo lo que falta, lo máximo posible es ${fmt(maximo)}.`; }
+  else { color = "rojo"; titulo = "Examen final por calificación reprobatoria"; desc = `Aun con 10 en todo lo que falta, lo máximo posible es ${fmt(maximo)}, menos de ${fmt(CONFIG.minimo)}.`; }
   const ta = califActual ? asisCalc(asisActual || {}) : null;
-  if (ta && ta.pct < ASIS_MIN) { color = "rojo"; titulo = "Examen final por asistencias"; desc = `Tu asistencia es de ${ta.pct.toFixed(1)}%. Con menos de ${ASIS_MIN}% presentas examen final, sin importar tu calificación.`; }
+  if (ta && ta.pct < ASIS_MIN) {
+    const reprueba = total < CONFIG.minimo && maximo < CONFIG.minimo;
+    color = "rojo";
+    titulo = reprueba ? "Examen final por asistencias y calificación reprobatoria" : "Examen final por asistencias";
+    desc = `Tu asistencia es de ${ta.pct.toFixed(1)}%. Con menos de ${ASIS_MIN}% presentas examen final` + (reprueba ? `; además, aun con 10 en todo lo que falta, lo máximo posible es ${fmt(maximo)}.` : ", sin importar tu calificación.");
+  }
   $("finalBox").className = "final-box " + color;
   $("status").textContent = titulo;
   $("statusDesc").textContent = desc;
