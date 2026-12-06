@@ -1,7 +1,14 @@
 function update() {
   const { total, sinTope, filas, fijoPts, pesoLibre } = compute();
   const meta = clamp(parseFloat($("goalInput").value) || 0);
-  $("final").textContent = fmt(total);
+  $("final").textContent = fmt(total, 2);
+  if (total >= CONFIG.minimo) {
+    $("redondeo").textContent = fmt(Math.round(total * 2 + 1e-9) / 2);
+    $("redondeoNota").textContent = "Se redondea al medio punto más cercano (por ejemplo 7.24 → 7.0 y 7.25 → 7.5).";
+  } else {
+    $("redondeo").textContent = fmt(total, 2);
+    $("redondeoNota").textContent = `Los promedios menores a ${fmt(CONFIG.minimo)} no se redondean.`;
+  }
   $("marker").style.left = (total * 10) + "%";
   $("goalmark").style.left = (meta * 10) + "%";
   $("goalmark").textContent = "meta " + fmt(meta);
