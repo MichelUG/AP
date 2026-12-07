@@ -60,9 +60,12 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 .big { font-family: var(--font-mono); font-weight: 600; font-size: 64px; line-height: 1; font-variant-numeric: tabular-nums; }
 .big small { font-size: 20px; color: var(--muted); }
 .lbl { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
-.redondeo { margin-top: 8px; font-size: 14px; }
-.redondeo strong { font-family: var(--font-mono); font-size: 22px; }
-.redondeo .note { display: block; }
+.reporte { display: inline-block; border: 2px solid var(--gold); background: var(--accent-soft); border-radius: 12px; padding: 10px 16px 12px; }
+.reporte .lbl { color: var(--accent); }
+.reporte .big { color: var(--accent); }
+.exacto { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.exacto strong { font-family: var(--font-mono); font-size: 16px; color: var(--ink); }
+.exacto .note { display: block; font-size: 13px; }
 .who { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
 .nombre { display: block; font-family: var(--font-display); font-weight: 700; font-size: 17px; color: var(--ink); text-wrap: balance; margin-bottom: 2px; }
 .pill { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-top: 8px; }
@@ -189,9 +192,11 @@ button.mini { font-size: 13px; padding: 4px 10px; background: transparent; color
     <div class="final-box" id="finalBox">
       <div>
         <div class="who" id="who"><span class="example">Ejemplo</span></div>
-        <div class="lbl">Promedio final</div>
-        <div class="big"><span id="final">0.00</span><small> / 10</small></div>
-        <div class="redondeo">Redondeado a 0.5: <strong id="redondeo">—</strong><span class="note" id="redondeoNota"></span></div>
+        <div class="reporte">
+          <div class="lbl">Calificación final a reportar</div>
+          <div class="big"><span id="redondeo">—</span><small> / 10</small></div>
+        </div>
+        <div class="exacto">Promedio exacto: <strong id="final">0.00</strong><span class="note" id="redondeoNota"></span></div>
         <div class="estado" id="status">—</div>
         <div class="estado-desc" id="statusDesc"></div>
       </div>
